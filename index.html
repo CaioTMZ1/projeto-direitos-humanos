@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal interativo sobre Direitos Humanos — baseado na Declaração Universal de 1948. Conheça seus direitos, leia notícias, participe e assine a petição global.">
+  <meta name="theme-color" content="#0a1628">
+  <title>Direitos Humanos — Unidos pela Dignidade</title>
+
+  <!-- Favicon inline -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav class="navbar" role="navigation" aria-label="Navegação principal">
+  <div class="container">
+    <a href="#inicio" class="nav-logo" aria-label="Início — Direitos Humanos">
+      <div class="nav-logo-emblem" aria-hidden="true">DH</div>
+      <span>Direitos Humanos</span>
+    </a>
+
+    <div class="nav-links" id="nav-links" role="menubar">
+      <a href="#artigos"    role="menuitem">Artigos</a>
+      <a href="#timeline"   role="menuitem">História</a>
+      <a href="#noticias"   role="menuitem">Notícias</a>
+      <a href="#mapa"       role="menuitem">Mapa Global</a>
+      <a href="#quiz"       role="menuitem">Quiz</a>
+      <a href="#comentarios"role="menuitem">Comunidade</a>
+      <a href="#peticao" class="nav-cta" role="menuitem">✊ Assinar Petição</a>
+    </div>
+
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="inicio" class="hero" aria-label="Início">
+  <div class="hero-globe-bg" aria-hidden="true"></div>
+  <div class="hero-grid-lines" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-kicker" aria-label="Declaração Universal dos Direitos Humanos">
+      <span>🌍</span> Adotada em 10 de dezembro de 1948
+    </div>
+
+    <h1>
+      Todos nascem <em>livres</em><br>e <em>iguais</em> em dignidade
+    </h1>
+
+    <p class="hero-sub">
+      A Declaração Universal dos Direitos Humanos é o documento mais traduzido da história —
+      um compromisso da humanidade consigo mesma. Explore, aprenda e faça parte desse movimento global.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#artigos" class="btn btn-primary">📜 Explorar os 30 artigos</a>
+      <a href="#peticao" class="btn btn-outline">✊ Assinar a petição</a>
+    </div>
+
+    <div class="hero-stats" role="list" aria-label="Dados globais">
+      <div class="hero-stat-item" role="listitem">
+        <div class="hero-stat-num" id="stat-paises" data-counter data-target="193">0</div>
+        <div class="hero-stat-label">Países signatários</div>
+      </div>
+      <div class="hero-stat-item" role="listitem">
+        <div class="hero-stat-num" id="stat-artigos" data-counter data-target="30">0</div>
+        <div class="hero-stat-label">Artigos fundamentais</div>
+      </div>
+      <div class="hero-stat-item" role="listitem">
+        <div class="hero-stat-num" id="stat-linguas" data-counter data-target="500">0</div>
+        <div class="hero-stat-label">Idiomas traduzidos</div>
+      </div>
+      <div class="hero-stat-item" role="listitem">
+        <div class="hero-stat-num">1948</div>
+        <div class="hero-stat-label">Ano de adoção</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ARTIGOS DA DUDH
+     ============================================================ -->
+<section id="artigos" aria-label="Artigos da Declaração Universal dos Direitos Humanos">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">Declaração Universal</span>
+      <h2>Os 30 Artigos da DUDH</h2>
+      <p>Conheça cada um dos direitos fundamentais proclamados pela humanidade em 1948. Clique em qualquer artigo para ler na íntegra.</p>
+    </div>
+
+    <div class="search-bar fade-in">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input type="search" id="busca-artigos" placeholder="Buscar por título ou conteúdo…" aria-label="Buscar artigos">
+    </div>
+
+    <div class="filter-tabs fade-in" id="artigos-filtros" role="group" aria-label="Filtrar por categoria">
+      <button class="filter-tab active">Carregando…</button>
+    </div>
+
+    <div id="artigos-grid" class="artigos-grid" role="list" aria-label="Lista de artigos">
+      <!-- Preenchido via JavaScript -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LINHA DO TEMPO
+     ============================================================ -->
+<section id="timeline" aria-label="Linha do tempo dos direitos humanos">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">Contexto histórico</span>
+      <h2>Uma jornada de décadas</h2>
+      <p>Os direitos humanos foram construídos ao longo de gerações. Conheça os marcos que moldaram a proteção da dignidade humana.</p>
+    </div>
+
+    <div class="container-sm">
+      <div class="timeline-track" id="timeline-track" role="list" aria-label="Eventos históricos">
+        <!-- Preenchido via JavaScript -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     NOTÍCIAS
+     ============================================================ -->
+<section id="noticias" aria-label="Notícias sobre direitos humanos">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">Notícias</span>
+      <h2>Direitos humanos no mundo</h2>
+      <p>Acompanhe os acontecimentos mais recentes na luta pela dignidade e justiça ao redor do planeta.</p>
+    </div>
+
+    <div class="filter-tabs fade-in" id="noticias-filtros" role="group" aria-label="Filtrar notícias por categoria">
+      <button class="filter-tab active">Todas</button>
+    </div>
+
+    <div class="noticias-destaque fade-in" id="noticia-destaque">
+      <!-- Notícia em destaque -->
+    </div>
+
+    <div class="noticias-lista" id="noticias-lista" role="list">
+      <!-- Lista de notícias -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MAPA GLOBAL
+     ============================================================ -->
+<section id="mapa" aria-label="Mapa global de direitos humanos">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">Mapa Global</span>
+      <h2>Panorama mundial</h2>
+      <p>Índices de liberdades civis e respeito aos direitos humanos em países ao redor do mundo.</p>
+    </div>
+
+    <div class="mapa-container fade-in">
+      <div id="mapa-cards" aria-label="Mapa mundial de direitos humanos">
+        <!-- Mapa SVG interativo gerado por mapa.js -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     QUIZ
+     ============================================================ -->
+<section id="quiz" aria-label="Quiz de direitos humanos">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">Teste seu conhecimento</span>
+      <h2>Quanto você sabe?</h2>
+      <p>Responda às perguntas e descubra o quanto você conhece sobre os direitos humanos.</p>
+    </div>
+
+    <div id="quiz-container" class="quiz-card fade-in" role="main" aria-label="Quiz interativo">
+      <!-- Preenchido via JavaScript -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     COMENTÁRIOS / COMUNIDADE
+     ============================================================ -->
+<section id="comentarios" aria-label="Comunidade — comentários">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">Comunidade global</span>
+      <h2>Vozes do mundo</h2>
+      <p>Cidadãos de todos os continentes compartilham suas perspectivas sobre direitos humanos.</p>
+    </div>
+
+    <div class="comentarios-layout">
+      <!-- Lista de comentários -->
+      <div>
+        <div id="comentarios-lista" role="list" aria-label="Comentários da comunidade">
+          <!-- Preenchido via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Formulário -->
+      <div>
+        <div class="form-card fade-in" role="complementary" aria-label="Formulário de comentário">
+          <h3>💬 Compartilhe sua voz</h3>
+          <p>Seu comentário será visível para pessoas de todo o mundo.</p>
+
+          <form id="form-comentario" novalidate aria-label="Enviar comentário">
+            <input type="hidden" id="form-artigo-id" name="artigo_id" value="">
+            <input type="hidden" id="form-noticia-id" name="noticia_id" value="">
+
+            <div class="form-group">
+              <label class="form-label" for="inp-nome">Nome <span aria-hidden="true">*</span></label>
+              <input type="text" class="form-input" id="inp-nome" name="nome" placeholder="Seu nome completo" required autocomplete="name">
+              <div class="form-erro" data-erro="nome" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inp-pais">País</label>
+              <input type="text" class="form-input" id="inp-pais" name="pais" placeholder="Ex: Brasil" autocomplete="country-name">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inp-email">E-mail</label>
+              <input type="email" class="form-input" id="inp-email" name="email" placeholder="seu@email.com (não publicado)" autocomplete="email">
+              <div class="form-erro" data-erro="email" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inp-texto">Comentário <span aria-hidden="true">*</span></label>
+              <textarea class="form-textarea" id="inp-texto" name="texto" placeholder="Compartilhe sua perspectiva sobre direitos humanos…" required maxlength="2000"></textarea>
+              <div class="form-erro" data-erro="texto" role="alert"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full">Publicar comentário</button>
+            <div class="form-sucesso" role="status" aria-live="polite">✓ Comentário publicado com sucesso!</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PETIÇÃO GLOBAL
+     ============================================================ -->
+<section id="peticao" aria-label="Petição global pelos direitos humanos">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="section-header">
+      <span class="section-tag">Petição Global</span>
+      <h2>Assine pelo compromisso universal</h2>
+      <p>Reafirme seu compromisso com os valores proclamados em 1948. Cada assinatura conta como um voto pela dignidade humana.</p>
+    </div>
+
+    <div class="contador-peticao fade-in" aria-label="Total de assinaturas">
+      <div>
+        <div class="contador-num" id="contador-peticao" aria-live="polite">0</div>
+        <div class="contador-label">assinaturas coletadas</div>
+      </div>
+      <div style="font-size:32px">✊</div>
+    </div>
+
+    <form id="form-peticao" class="form-peticao fade-in" novalidate aria-label="Formulário de assinatura">
+      <div class="form-group">
+        <label class="form-label" for="pet-nome">Nome completo <span aria-hidden="true">*</span></label>
+        <input type="text" class="form-input" id="pet-nome" name="nome" placeholder="Seu nome" required autocomplete="name">
+        <div class="form-erro" data-erro="nome" role="alert"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="pet-email">E-mail <span aria-hidden="true">*</span></label>
+        <input type="email" class="form-input" id="pet-email" name="email" placeholder="seu@email.com" required autocomplete="email">
+        <div class="form-erro" data-erro="email" role="alert"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="pet-pais">País</label>
+        <select class="form-select form-input" id="pet-pais" name="pais" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15);color:#fff">
+          <option value="" style="background:#0a1628">Selecione seu país</option>
+          <option value="Brasil" style="background:#0a1628">Brasil</option>
+          <option value="Portugal" style="background:#0a1628">Portugal</option>
+          <option value="Angola" style="background:#0a1628">Angola</option>
+          <option value="Moçambique" style="background:#0a1628">Moçambique</option>
+          <option value="Argentina" style="background:#0a1628">Argentina</option>
+          <option value="Chile" style="background:#0a1628">Chile</option>
+          <option value="Colômbia" style="background:#0a1628">Colômbia</option>
+          <option value="México" style="background:#0a1628">México</option>
+          <option value="EUA" style="background:#0a1628">Estados Unidos</option>
+          <option value="Outro" style="background:#0a1628">Outro país</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="pet-msg">Mensagem (opcional)</label>
+        <textarea class="form-textarea" id="pet-msg" name="mensagem"
+          placeholder="Por que os direitos humanos são importantes para você?"
+          style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15);color:#fff"
+          maxlength="500"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-dourado w-full" style="justify-content:center">
+        ✊ Assinar a petição
+      </button>
+
+      <p style="font-size:0.75rem;color:rgba(255,255,255,0.3);margin-top:12px;text-align:center">
+        Seus dados não serão compartilhados com terceiros.
+      </p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="nav-logo" style="color:#fff">
+          <div class="nav-logo-emblem">DH</div>
+          <span>Direitos Humanos</span>
+        </div>
+        <p>Portal educativo dedicado à promoção e difusão dos direitos humanos consagrados na Declaração Universal de 1948. Para todos os povos, em todas as épocas.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explorar</h4>
+        <a href="#artigos">30 Artigos da DUDH</a>
+        <a href="#timeline">Linha do Tempo</a>
+        <a href="#quiz">Quiz interativo</a>
+        <a href="#mapa">Mapa Global</a>
+      </div>
+      <div class="footer-col">
+        <h4>Comunidade</h4>
+        <a href="#comentarios">Comentários</a>
+        <a href="#noticias">Notícias</a>
+        <a href="#peticao">Assinar Petição</a>
+      </div>
+      <div class="footer-col">
+        <h4>Referências</h4>
+        <a href="https://www.ohchr.org" target="_blank" rel="noopener noreferrer">ACNUDH — ONU</a>
+        <a href="https://www.amnesty.org" target="_blank" rel="noopener noreferrer">Anistia Internacional</a>
+        <a href="https://www.hrw.org" target="_blank" rel="noopener noreferrer">Human Rights Watch</a>
+        <a href="https://www.un.org/pt" target="_blank" rel="noopener noreferrer">Nações Unidas</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Portal Direitos Humanos — Todos os conteúdos de uso educativo livre</span>
+      <span>10 de dezembro · Dia Internacional dos Direitos Humanos</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     MODAL — ARTIGO
+     ============================================================ -->
+<div class="modal-overlay" id="modal-artigo" role="dialog" aria-modal="true" aria-label="Detalhes do artigo">
+  <div class="modal">
+    <button class="modal-close" onclick="fecharModal('modal-artigo')" aria-label="Fechar">✕</button>
+    <div class="modal-artigo-num"></div>
+    <h2 class="modal-artigo-titulo"></h2>
+    <blockquote class="modal-artigo-texto"></blockquote>
+    <div style="margin-top:24px">
+      <h4 style="margin-bottom:16px;font-size:1rem">💬 Comentários sobre este artigo</h4>
+      <div class="modal-comentarios"></div>
+    </div>
+    <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--c-borda)">
+      <p style="font-size:0.85rem;color:var(--c-texto-sec)">Quer comentar sobre este artigo? <a href="#comentarios" onclick="fecharModal('modal-artigo')">Vá para a seção de comentários</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODAL — NOTÍCIA
+     ============================================================ -->
+<div class="modal-overlay" id="modal-noticia" role="dialog" aria-modal="true" aria-label="Leitura de notícia">
+  <div class="modal">
+    <button class="modal-close" onclick="fecharModal('modal-noticia')" aria-label="Fechar">✕</button>
+    <span class="artigo-categoria modal-noticia-cat" style="margin-bottom:12px;display:inline-block"></span>
+    <h2 class="modal-noticia-titulo" style="margin-bottom:8px"></h2>
+    <p class="modal-noticia-meta" style="font-size:0.8rem;color:var(--c-texto-muted);margin-bottom:24px"></p>
+    <div class="modal-noticia-body" style="color:var(--c-texto-sec);font-size:0.95rem;line-height:1.8;white-space:pre-line"></div>
+    <div style="margin-top:28px;padding-top:20px;border-top:1px solid var(--c-borda)">
+      <h4 style="margin-bottom:14px;font-size:1rem">💬 Comentários</h4>
+      <div class="modal-comentarios"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     TOAST
+     ============================================================ -->
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script src="assets/js/mapa.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
